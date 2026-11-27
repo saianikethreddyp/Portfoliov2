@@ -1,6 +1,23 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import portfolioData from '@/data/portfolio.json';
+
+// Build every case study page ahead of time
+export function generateStaticParams() {
+  return portfolioData.experiments.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const experiment = portfolioData.experiments.find((exp) => exp.slug === slug);
+  if (!experiment) return {};
+
+  return {
+    title: experiment.title.split(':')[0],
+    description: experiment.description,
+  };
+}
 
 export default async function ExperimentDetail({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;

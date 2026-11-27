@@ -24,14 +24,21 @@
     "Optimized and managed cloud infrastructure across <span class=\"font-medium\">AWS (EC2, ECR, RDS, S3)</span>, accelerating deployment cycles via automated GitHub Actions CI/CD pipelines."
   ],
   "skills": [
+    "JavaScript",
+    "Python",
+    "Java",
     "React",
     "Next.js",
     "Node.js",
-    "AWS",
+    "Express.js",
+    "FastAPI",
     "MongoDB",
     "PostgreSQL",
-    "FastAPI",
-    "Python"
+    "AWS",
+    "GitHub Actions",
+    "Git",
+    "Gemini API",
+    "Retell AI"
   ],
   "education": [
     {

@@ -1,18 +1,26 @@
 import Link from 'next/link';
 import portfolioData from '@/data/portfolio.json';
-import { SiReact, SiNextdotjs, SiNodedotjs, SiMongodb, SiPostgresql, SiFastapi, SiPython } from 'react-icons/si';
+import { SiReact, SiNextdotjs, SiNodedotjs, SiMongodb, SiPostgresql, SiFastapi, SiPython, SiJavascript, SiOpenjdk, SiExpress, SiGit, SiGithubactions, SiGooglegemini } from 'react-icons/si';
 import { FaAws } from 'react-icons/fa';
-import type { ReactNode } from 'react';
+import type { CSSProperties } from 'react';
+import type { IconType } from 'react-icons';
+import Reveal from '@/components/Reveal';
 
-const iconMap: Record<string, ReactNode> = {
-  "React": <SiReact className="text-[#61DAFB] text-xl shrink-0" />,
-  "Next.js": <SiNextdotjs className="text-[var(--color-ink)] text-xl shrink-0" />,
-  "Node.js": <SiNodedotjs className="text-[#339933] text-xl shrink-0" />,
-  "AWS": <FaAws className="text-[#FF9900] text-xl shrink-0" />,
-  "MongoDB": <SiMongodb className="text-[#47A248] text-xl shrink-0" />,
-  "PostgreSQL": <SiPostgresql className="text-[#4169E1] text-xl shrink-0" />,
-  "FastAPI": <SiFastapi className="text-[#009688] text-xl shrink-0" />,
-  "Python": <SiPython className="text-[#3776AB] text-xl shrink-0" />
+const skillIcons: Record<string, { Icon: IconType; color: string }> = {
+  "React": { Icon: SiReact, color: "#149ECA" },
+  "Next.js": { Icon: SiNextdotjs, color: "#111111" },
+  "Node.js": { Icon: SiNodedotjs, color: "#339933" },
+  "AWS": { Icon: FaAws, color: "#FF9900" },
+  "MongoDB": { Icon: SiMongodb, color: "#47A248" },
+  "PostgreSQL": { Icon: SiPostgresql, color: "#4169E1" },
+  "FastAPI": { Icon: SiFastapi, color: "#009688" },
+  "Python": { Icon: SiPython, color: "#3776AB" },
+  "JavaScript": { Icon: SiJavascript, color: "#D9B800" },
+  "Java": { Icon: SiOpenjdk, color: "#E76F00" },
+  "Express.js": { Icon: SiExpress, color: "#111111" },
+  "Git": { Icon: SiGit, color: "#F05032" },
+  "GitHub Actions": { Icon: SiGithubactions, color: "#2088FF" },
+  "Gemini API": { Icon: SiGooglegemini, color: "#8E75B2" },
 };
 
 export default function Home() {
@@ -24,19 +32,19 @@ export default function Home() {
       <div className="mx-auto max-w-xl py-24 sm:py-32">
         
         {/* Intro */}
-        <p className="font-medium text-[var(--color-mute)]">{personal.name}</p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl leading-[1.15]">
+        <p className="fade-up font-medium text-[var(--color-mute)]">{personal.name}</p>
+        <h1 className="fade-up [animation-delay:100ms] mt-2 text-4xl font-bold tracking-tight sm:text-5xl leading-[1.15]">
           {personal.titleLine1}{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">{personal.titleLine2}</span>{" "}
           {personal.titleLine3}{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">{personal.titleLine4}</span>
         </h1>
-        <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-ink)]">
+        <p className="fade-up [animation-delay:200ms] mt-4 text-[17px] leading-relaxed text-[var(--color-ink)]">
           {personal.intro}
         </p>
 
         {/* Socials */}
-        <div className="mt-6 flex flex-wrap items-center gap-4 text-[var(--color-mute)]">
+        <div className="fade-up [animation-delay:300ms] mt-6 flex flex-wrap items-center gap-4 text-[var(--color-mute)]">
           {personal.socials.github && (
             <a href={personal.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition hover:text-[var(--color-blue)]">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"></path></svg>
@@ -75,30 +83,42 @@ export default function Home() {
         {/* Superpowers */}
         <section className="mt-14" id="skills">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-mute)] mb-4">Superpowers</h2>
-          <div className="flex flex-wrap gap-3">
-            {skills && skills.map((skill, index) => (
-              <div key={index} className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[var(--color-line)] bg-black/5 hover:bg-black/10 transition group cursor-default">
-                <div className="flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[var(--color-line)] shadow-sm group-hover:scale-110 transition-transform">
-                  {iconMap[skill]}
-                </div>
-                <span className="font-medium text-[14px] text-[var(--color-ink)]">{skill}</span>
-              </div>
-            ))}
-          </div>
+          <Reveal>
+            <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+              {skills.map((skill, index) => {
+                const { Icon, color } = skillIcons[skill] ?? { Icon: null, color: "#2f6bff" };
+                return (
+                  <li key={skill} className="reveal-item" style={{ animationDelay: `${index * 45}ms` }}>
+                    <div className="skill-tile group" style={{ "--brand": color } as CSSProperties}>
+                      <span aria-hidden="true" className="flex h-8 items-center justify-center text-[28px] text-[var(--brand)] transition-transform duration-300 motion-safe:group-hover:scale-110">
+                        {Icon ? <Icon /> : <span className="text-2xl font-bold">{skill[0]}</span>}
+                      </span>
+                      <span className="text-center text-[12.5px] font-medium leading-tight text-[var(--color-ink)]">{skill}</span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
         </section>
 
         {/* Projects */}
         <section className="mt-16" id="projects">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-mute)]">Projects</h2>
-          <ul className="mt-4">
+          <ul className="mt-4 space-y-2">
             {featuredProjects.map((project, index) => (
-              <li key={index} className="py-2.5">
+              <li key={index} className="card-lift group relative -mx-4 rounded-2xl px-4 py-3">
                 {project.link ? (
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="u font-semibold text-lg">{project.title}</a>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-lg">
+                    <span className="u">{project.title}</span>
+                    <span aria-hidden="true" className="card-arrow">&rarr;</span>
+                    {/* Stretches the link over the whole card */}
+                    <span aria-hidden="true" className="absolute inset-0" />
+                  </a>
                 ) : (
                   <span className="u font-semibold text-lg">{project.title}</span>
                 )}
-                <span className="text-[var(--color-mute)] block mt-1 leading-snug">  
+                <span className="text-[var(--color-mute)] block mt-1 leading-snug">
                   {project.shortDescription}
                 </span>
               </li>
@@ -116,7 +136,7 @@ export default function Home() {
           <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-mute)] mb-6">Research & Labs</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {experiments.map((exp, index) => (
-              <Link key={index} href={`/experiments/${exp.slug}`} className="group relative rounded-2xl border border-[var(--color-line)] bg-black/[0.03] p-6 transition-all hover:bg-black/[0.06] hover:shadow-sm overflow-hidden flex flex-col">
+              <Link key={index} href={`/experiments/${exp.slug}`} className="card-lift group relative rounded-2xl border border-[var(--color-line)] bg-black/[0.03] p-6 overflow-hidden flex flex-col">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-blue)] mb-2">{exp.date}</span>
                 <h3 className="text-[17px] font-bold text-black mb-2 leading-snug">{exp.title.split(':')[0]}</h3>
                 <p className="text-[14px] text-[var(--color-mute)] leading-relaxed flex-grow line-clamp-3">

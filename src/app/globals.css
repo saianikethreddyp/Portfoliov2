@@ -64,3 +64,79 @@ body {
   -webkit-background-clip: text;
   color: transparent;
 }
+
+/* Skill tiles: --brand is set per tile */
+.skill-tile {
+  display: flex;
+  height: 100%;
+  min-height: 5.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #fff;
+  transition: translate 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+.skill-tile:hover {
+  border-color: color-mix(in srgb, var(--brand) 45%, white);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--brand) 9%, white), #fff);
+  box-shadow: 0 12px 24px -14px var(--brand);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-tile:hover {
+    translate: 0 -4px;
+  }
+}
+
+/* Animations */
+.card-lift {
+  transition: translate 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.card-lift:hover,
+.card-lift:focus-within {
+  background-color: #fff;
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.18);
+}
+.card-arrow {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--color-blue);
+  opacity: 0;
+  transition: opacity 0.2s, translate 0.2s;
+}
+.card-lift:hover .card-arrow,
+.card-lift:focus-within .card-arrow {
+  opacity: 1;
+  translate: 4px 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.6s ease-out backwards;
+  }
+  .card-lift:hover,
+  .card-lift:focus-within {
+    translate: 0 -3px;
+  }
+}
+
+/* Hidden until scrolled into view; stays visible when scripting is off */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal .reveal-item {
+    opacity: 0;
+  }
+  .reveal.is-visible .reveal-item {
+    opacity: 1;
+    animation: fade-up 0.5s ease-out backwards;
+  }
+}

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import portfolioData from '@/data/portfolio.json';
 
 const GithubIcon = () => (
@@ -7,6 +8,11 @@ const GithubIcon = () => (
 const GlobeIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
 );
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'SaaS platforms, AI products and client websites built by Sai Aniketh Reddy.',
+};
 
 export default function Projects() {
   const { projects } = portfolioData;
@@ -22,22 +28,20 @@ export default function Projects() {
         <section className="mt-16">
           <ul className="mt-4 flex flex-col gap-10">
             {projects.map((project, index) => (
-              <li key={index} className="group flex gap-5 items-start">
+              <li key={index} className="card-lift group relative -mx-4 flex gap-5 items-start rounded-2xl p-4">
                 
-                {project.link ? (
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-white shadow-sm text-black transition-transform group-hover:scale-105">
-                    {project.icon === 'github' ? <GithubIcon /> : <GlobeIcon />}
-                  </a>
-                ) : (
-                  <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-white shadow-sm text-black transition-transform group-hover:scale-105">
-                    {project.icon === 'github' ? <GithubIcon /> : <GlobeIcon />}
-                  </div>
-                )}
+                <div aria-hidden="true" className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-white shadow-sm text-black transition-transform motion-safe:group-hover:scale-105">
+                  {project.icon === 'github' ? <GithubIcon /> : <GlobeIcon />}
+                </div>
 
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     {project.link ? (
-                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-lg text-black u">{project.title}</a>
+                      <a href={project.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-lg text-black">
+                        <span className="u">{project.title}</span>
+                        <span aria-hidden="true" className="card-arrow">&rarr;</span>
+                        <span aria-hidden="true" className="absolute inset-0" />
+                      </a>
                     ) : (
                       <span className="font-semibold text-lg text-black">{project.title}</span>
                     )}

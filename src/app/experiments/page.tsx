@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import portfolioData from '@/data/portfolio.json';
+
+export const metadata: Metadata = {
+  title: 'Experiments',
+  description: 'Research, experiments and technical deep dives by Sai Aniketh Reddy.',
+};
 
 export default function Experiments() {
   const { experiments } = portfolioData;
