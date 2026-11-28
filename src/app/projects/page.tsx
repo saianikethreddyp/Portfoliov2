@@ -8,6 +8,17 @@ const GlobeIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
 );
 
+const PlayStoreIcon = () => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src="/google-play.svg" alt="Google Play" width={22} height={24} />
+);
+
+const iconFor = (icon: string) => {
+  if (icon === 'github') return <GithubIcon />;
+  if (icon === 'playstore') return <PlayStoreIcon />;
+  return <GlobeIcon />;
+};
+
 export default function Projects() {
   const { projects } = portfolioData;
 
@@ -26,11 +37,11 @@ export default function Projects() {
                 
                 {project.link ? (
                   <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-white shadow-sm text-black transition-transform group-hover:scale-105">
-                    {project.icon === 'github' ? <GithubIcon /> : <GlobeIcon />}
+                    {iconFor(project.icon)}
                   </a>
                 ) : (
                   <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--color-line)] bg-white shadow-sm text-black transition-transform group-hover:scale-105">
-                    {project.icon === 'github' ? <GithubIcon /> : <GlobeIcon />}
+                    {iconFor(project.icon)}
                   </div>
                 )}
 

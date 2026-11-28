@@ -57,6 +57,16 @@
   ],
   "projects": [
     {
+      "title": "Thandra Self Drive Cars: Car Rental Booking App",
+      "description": "Built a car rental booking app, live on Google Play with 500+ installs, for self-drive rentals across Hyderabad and Telangana. Customers reserve hatchbacks, sedans and SUVs, plan daily, weekend or long-term rentals, choose from pickup branches including Madhapur, Dilshuknagar, B.N. Reddy Nagar and JNTU, and enquire about vehicle financing in-app.",
+      "shortDescription": "— Car rental booking app on Google Play with 500+ installs, serving self-drive rentals across Hyderabad and Telangana with multi-branch pickup.",
+      "link": "https://play.google.com/store/apps/details?id=com.thandracars.selfdrive",
+      "frontendLink": "",
+      "backendLink": "",
+      "icon": "playstore",
+      "featured": true
+    },
+    {
       "title": "HospitalOS: Enterprise Membership ERP",
       "description": "Built a mission-critical, full-stack ERP processing ₹2M+ in annual memberships for 2,000+ active patients. Engineered a distributed architecture with Next.js, Express, and PostgreSQL. Implemented atomic DB transactions to guarantee zero quota over-draws during concurrent bursts. Secured the platform with strict RBAC and double-submit CSRF, ensuring 99.9% uptime for hospital staff operations.",
       "shortDescription": "— Mission-critical ERP processing memberships for 2,000+ patients. Architected with Express and PostgreSQL, featuring atomic transactions to prevent double-billing under heavy load.",
